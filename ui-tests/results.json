@@ -1,0 +1,35 @@
+{
+  "fatal": null,
+  "durationMs": 33505,
+  "totals": {
+    "console": 3,
+    "page": 0,
+    "http": 0
+  },
+  "results": [
+    {
+      "label": "login",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "label": "mobile-login",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "label": "worker-role",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "httpErrors": []
+    }
+  ]
+}
