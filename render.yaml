@@ -1,0 +1,16 @@
+# Render.com blueprint — free web service.
+# Auto-seeds the demo database on first boot (BP_AUTOSEED=1) because the
+# free plan's disk is ephemeral (resets on redeploy).
+services:
+  - type: web
+    name: buildpilot-ai
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: BP_AUTOSEED
+        value: "1"

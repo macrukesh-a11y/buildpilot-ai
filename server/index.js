@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import express from 'express';
-import { ROOT, UPLOAD_DIR } from './db.js';
+import { ROOT, UPLOAD_DIR, get } from './db.js';
 import { attachUser, requireAuth } from './auth.js';
 import systemRoutes, { dailySnapshot } from './routes/system.js';
 import dashboardRoutes from './routes/dashboard.js';
@@ -29,6 +29,13 @@ if (!fs.existsSync(path.join(DIST, 'index.html'))) {
     console.error('Frontend build failed:', e.message);
     process.exit(1);
   }
+}
+
+// Auto-seed empty databases (only when BP_AUTOSEED=1, e.g. on Render where the
+// disk is ephemeral — tests and local dev are unaffected).
+if (process.env.BP_AUTOSEED === '1' && get('SELECT COUNT(*) c FROM users').c === 0) {
+  console.log('Empty database — seeding demo data…');
+  execSync('node server/seed.js', { cwd: ROOT, stdio: 'inherit' });
 }
 
 const app = express();
