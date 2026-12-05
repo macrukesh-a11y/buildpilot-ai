@@ -172,7 +172,8 @@ npm start           # binds 0.0.0.0:3000
 
 ## Repository note
 
-The original GitHub repository `macrukesh-a11y/buildpilot-ai` was not accessible (404 — private or
-not created), so this codebase was built fresh in the workspace. To publish it, grant a fine-grained
-PAT with **Contents: read-only** (or make the repo public) and the code can be branched/committed
-there.
+- **v1 prototype preserved:** the repo's original single-file browser prototype lives on the
+  `backup/prototype-v1` branch and verbatim copies are kept in `prototype/`
+  (`index-v1.html`, `README-v1.md`) — nothing from the original history was overwritten.
+- The full application in this repository was built fresh after the original prototype and is
+  the current `main` branch content.
