@@ -18,6 +18,7 @@ const ENV = {
   BP_DATA_DIR: path.join(TMP, 'data'),
   BP_UPLOAD_DIR: path.join(TMP, 'uploads'),
   BP_BACKUP_DIR: path.join(TMP, 'backups'),
+  BP_NO_SEED: '1',
   PORT: String(PORT),
 };
 

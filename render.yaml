@@ -1,6 +1,8 @@
 # Render.com blueprint — free web service.
-# Auto-seeds the demo database on first boot (BP_AUTOSEED=1) because the
-# free plan's disk is ephemeral (resets on redeploy).
+# Note: the service in the user's account was created via the manual form, so
+# this file is reference for recreating it. Auto-seeding needs no env var —
+# the server seeds an empty database on first boot by default (BP_NO_SEED=1
+# disables it, used by the test suite).
 services:
   - type: web
     name: buildpilot-ai
@@ -12,5 +14,3 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "20"
-      - key: BP_AUTOSEED
-        value: "1"

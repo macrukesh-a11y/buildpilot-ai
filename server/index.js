@@ -31,9 +31,9 @@ if (!fs.existsSync(path.join(DIST, 'index.html'))) {
   }
 }
 
-// Auto-seed empty databases (only when BP_AUTOSEED=1, e.g. on Render where the
-// disk is ephemeral — tests and local dev are unaffected).
-if (process.env.BP_AUTOSEED === '1' && get('SELECT COUNT(*) c FROM users').c === 0) {
+// Auto-seed empty databases on first boot (fresh clone / ephemeral disk, e.g.
+// Render). Tests opt out with BP_NO_SEED=1. Seeding is skipped when users exist.
+if (process.env.BP_NO_SEED !== '1' && get('SELECT COUNT(*) c FROM users').c === 0) {
   console.log('Empty database — seeding demo data…');
   execSync('node server/seed.js', { cwd: ROOT, stdio: 'inherit' });
 }
